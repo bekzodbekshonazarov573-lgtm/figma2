@@ -1,0 +1,1323 @@
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif; /* Dizaynga mos ixtiyoriy shrift */
+    background-color: #ffffff;
+    color: #333333;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+/* Maxsus Container - siz aytgan 1440px o'lchamda */
+.container {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 40px; /* Yon tomondan xavfsiz masofa */
+}
+
+/* 2. Header Qismi Stillari */
+.header {
+    width: 100%;
+    background-color: #ffffff;
+    padding: 20px 0;
+}
+
+.header__container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo__img {
+    width: 146px;
+    height: 52px;
+    object-fit: contain;
+    display: block;
+}
+
+/* Navigatsiya bloki (862x42 px) */
+.nav {
+    display: flex;
+    align-items: center;
+    width: 862px;
+    height: 42px;
+    justify-content: space-between;
+}
+
+.nav__list {
+    display: flex;
+    gap: 30px;
+}
+
+.nav__link {
+    font-size: 16px;
+    font-weight: 500;
+    color: #333333;
+    position: relative;
+    padding-bottom: 6px;
+    transition: color 0.3s ease;
+}
+
+/* Aktiv menyu ostidagi chiziq */
+.nav__link--active {
+    color: #6C5CE7;
+}
+
+.nav__link--active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 18px;
+    height: 3px;
+    background-color: #6C5CE7;
+    border-radius: 2px;
+}
+
+/* Navbardagi kichik Apply tugmasi */
+.btn-apply-nav {
+    border: 1px solid #6C5CE7;
+    color: #6C5CE7;
+    padding: 8px 24px;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-apply-nav:hover {
+    background-color: #6C5CE7;
+    color: #ffffff;
+}
+
+/* 3. Hero Section Stillari */
+/* hero  */
+.hero {
+    padding: 50px 0 0 0;
+    position: relative;
+}
+/* Rasm turgan konteyner chetdan chiqib ketgan qismni yashirishi kerak */
+.hero-image-box {
+  overflow: hidden;
+  position: relative;
+}
+.walking-girl {
+  opacity: 0;
+  transform: translateX(200px); 
+  
+  /* Vaqtni 3 soniyaga uzaytirdik va 'ease-out' orqali oxirida sekinlashadigan qildik */
+  animation: walkInLegs 3s ease-out forwards;
+}
+
+/* Harakat qadamlari (3 soniya ichida sekin taqsimlanadi) */
+@keyframes walkInLegs {
+  0% {
+    opacity: 0;
+    transform: translateX(200px) translateY(0);
+  }
+  30% {
+    transform: translateX(140px) translateY(-8px);  /* Birinchi qadam */
+  }
+  60% {
+    transform: translateX(80px) translateY(0);      /* Ikkinchi qadam */
+  }
+  85% {
+    transform: translateX(25px) translateY(-4px);   /* Oxirgi sekin qadam */
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) translateY(0);         /* Joyida yumshoq to'xtaydi */
+  }
+}
+.hero__container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Chap tomondagi kontent bloki */
+.hero__content {
+    max-width: 632px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Sarlavha (632x154 px) */
+.hero__title {
+    font-size: 56px;
+    line-height: 1.2;
+    font-weight: 700;
+    color: #1E1E1E;
+    margin-bottom: 24px;
+    width: 632px;
+    height: 154px;
+}
+
+.hero__title--highlight {
+    color: #6C5CE7; /* Binafsharang urg'u */
+}
+
+/* Paragraph Matni (632x80 px) */
+.hero__text {
+    font-size: 18px;
+    line-height: 1.6;
+    color: #757575;
+    margin-bottom: 40px;
+    width: 632px;
+    height: 80px;
+}
+
+/* Asosiy Apply Online Tugmasi (262x64 px) */
+.btn-main {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 262px;
+    height: 64px;
+    background-color: #6C5CE7;
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 600;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(108, 92, 231, 0.3);
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    margin-bottom: 50px;
+}
+
+.btn-main:hover {
+    background-color: #5A4AD1;
+    transform: translateY(-2px);
+}
+
+/* Ijtimoiy tarmoqlar qismi */
+.hero__socials {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.hero__social-link {
+    color: #2D3436;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.3s ease;
+}
+
+/* Twitter va Instagram uchun 31x31 kvadrat o'lcham */
+.hero__social-link--square {
+    width: 31px;
+    height: 31px;
+    border: 1px solid #E0E0E0;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.hero__social-link:hover {
+    color: #6C5CE7;
+    border-color: #6C5CE7;
+}
+
+/* O'ng tomondagi rasm bloki (1049x728 px) */
+.hero__image-wrapper {
+    width: 1049px;
+    height: 728px;
+    position: relative;
+}
+
+.hero__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+/* section  */
+/* ==========================================================================
+   4. Featured Universities Section Stillari (1440x423 px)
+   ========================================================================== */
+.universities {
+    width: 100%;
+    min-height: 423px;
+    background-color: #FAFAFA; /* Orqa fondagi och kulrang tus */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 0;
+}
+
+.universities__container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+}
+
+/* Kichik sarlavha stillari (307x27 px) */
+.universities__title {
+    width: 307px;
+    height: 27px;
+    font-size: 16px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #757575; /* Kulrang matn */
+    margin-bottom: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Logotiplar qatori (1196x80 px) */
+.universities__logos {
+    width: 1196px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 50px;
+}
+
+/* Har bir logotip bloki (225x67.61 px) */
+.universities__logo-item {
+    width: 225px;
+    height: 67px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.universities__img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    filter: grayscale(20%); /* Logotiplar uyg'un bo'lishi uchun yengil filter */
+    transition: filter 0.3s ease;
+}
+
+.universities__img:hover {
+    filter: grayscale(0%);
+}
+
+/* Slayder nuqtalari bloki (107x14 px) */
+.universities__dots {
+    width: 107px;
+    height: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.universities__dot {
+    width: 10px;
+    height: 10px;
+    background-color: #E0E0E0; /* Aktiv bo'lmagan nuqtalar */
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+/* Aktiv Binafsharang nuqta */
+.universities__dot--active {
+    background-color: #6C5CE7;
+    width: 12px;
+    height: 12px;
+}
+/* service  */
+/* ==========================================================================
+   5. Our Services Section Stillari
+   ========================================================================== */
+.services {
+    width: 100%;
+    background-color: #ffffff; /* Orqa fon oq rangda */
+    padding: 80px 0;
+}
+
+.services__container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Sarlavha va matn joylashgan umumiy blok (949x159 px) */
+.services__header {
+    width: 949px;
+    height: 159px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+    margin-bottom: 50px; /* Kartochkalardan bo'lgan masofa */
+}
+
+/* "Our Services" sarlavhasi (208x54 px) */
+.services__title {
+  /* "Our Services" sarlavhasi - endi so'zlar aniq yonma-yon turadi */
+.services__title {
+    font-size: 40px;
+    font-weight: 700;
+    color: #1E1E1E;
+    line-height: 1.3;
+    white-space: nowrap; /* So'zlarni bitta qatorda saqlaydi */
+    margin-bottom: 20px; /* Matngacha bo'lgan masofa */
+}
+}
+
+/* Tavsif matni (949x80 px) */
+.services__description {
+    width: 949px;
+    height: 80px;
+    font-size: 18px;
+    line-height: 1.6;
+    color: #757575; /* Kulrang matn tusi */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Kartochkalar uchun tayyor grid joyi */
+/* Kartochkalar joylashadigan asosiy konteyner */
+/* Kartochkalar joylashadigan asosiy konteyner (Grid tizimi) */
+.services__grid {
+    width: 100%;
+    max-width: 1190px; /* (370px * 3) + (40px * 2) = 1190px */
+    display: grid;
+    grid-template-columns: repeat(3, 370px); /* Qatʼiy 3 ta ustun, har biri 370px */
+    gap: 40px; /* Siz aytgan qatʼiy 40px masofa */
+    justify-content: center;
+    margin: 0 auto;
+}
+
+/* Har bir bitta kartochkaning o'lchami (370x391 px) */
+.service-card {
+    width: 370px;
+    height: 391px;
+    background-color: #ffffff;
+    border-radius: 20px;
+    padding: 40px 35px;
+    box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.03);
+    display: flex;
+    flex-direction: column; /* Elementlar tepadan pastga qarab joylashadi */
+    align-items: flex-start; /* Hammasi chap tomonga tekislanadi */
+    text-align: left; /* Matnlar chapdan boshlanadi */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0px 15px 40px rgba(108, 92, 231, 0.12);
+}
+
+/* Ikonalar uchun 75x75 px aylanalar - endi tepada va chapda */
+.service-card__icon {
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    margin-bottom: 30px; /* Pastdagi sarlavhadan masofa */
+    flex-shrink: 0;
+}
+
+/* Rangli fonlar va ikona ranglari */
+.service-card__icon--blue { background-color: #EEECFD; color: #6C5CE7; }
+.service-card__icon--red { background-color: #FFEFEF; color: #FF5A5A; }
+.service-card__icon--green { background-color: #E8F9EE; color: #2ECC71; }
+.service-card__icon--orange { background-color: #FFF4E5; color: #FF9F43; }
+.service-card__icon--purple { background-color: #F8EFFA; color: #9B59B6; }
+
+/* Kartochka sarlavhasi */
+.service-card__title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #1E1E1E;
+    margin-bottom: 15px;
+}
+
+/* Kartochka matni */
+.service-card__text {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #757575;
+    margin-bottom: auto; /* "Learn More" havola har doim eng pastga tushadi */
+}
+
+/* Learn More havolasi va uning ostidagi 107x2 px chizig'i */
+.service-card__link {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1E1E1E;
+    position: relative;
+    padding-bottom: 6px;
+    display: inline-block;
+    margin-top: 20px;
+}
+
+.service-card__link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0; /* Chiziq chap tomondan boshlanadi */
+    width: 107px; /* Chiziq o'lchami */
+    height: 2px;
+    background-color: #6C5CE7;
+    border-radius: 1px;
+}
+/* news  */
+
+
+/* Asosiy konteyner - 1440px */
+.main-container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+/* Sarlavha bloki */
+.header-block {
+  max-width: 949px;
+  width: 100%;
+  margin-bottom: 50px;
+}
+
+.section-title {
+  font-size: 36px;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 16px;
+  letter-spacing: -0.02em;
+}
+
+.section-description {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #64748b;
+}
+
+/* Grid Tizimi */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 10fr);
+  gap: 32px;
+  width: 100%;
+  max-width: 1000px;
+  margin-bottom: 48px;
+}
+
+/* Karta (Card) dizayni */
+.news-card {
+  background-color: #ffffff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.news-card:hover {
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+}
+
+/* Karta rasmi */
+.card-image-wrapper {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background-color: #f1f5f9;
+  overflow: hidden;
+}
+
+.card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Karta ichidagi matnlar */
+.card-content {
+  padding: 24px;
+  flex-grow: 1;
+}
+
+.card-date {
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+  color: #94a3b8;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+.calendar-icon {
+  width: 14px;
+  height: 14px;
+  margin-right: 6px;
+}
+
+.card-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.4;
+}
+
+/* "Join Here" Tugmasi (226px x 64px) */
+.join-btn {
+  width: 226px;
+  height: 64px;
+  background-color: #6C72FF;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 500;
+  border: none;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(108, 114, 255, 0.25);
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.join-btn:hover {
+  background-color: #555bff;
+  box-shadow: 0 12px 30px rgba(108, 114, 255, 0.35);
+}
+
+.arrow-icon {
+  width: 20px;
+  height: 20px;
+  transition: transform 0.2s ease;
+}
+
+.join-btn:hover .arrow-icon {
+  transform: translateX(4px);
+}
+
+/* Ekran kichrayganda (Responsive) moslashuvchanlik */
+@media (max-width: 968px) {
+  .cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+  .section-title {
+    font-size: 28px;
+  }
+}
+/* events  */
+/* Umumiy seksiya konteyneri */
+.events-section {
+  width: 100%;
+  max-width: 1127px; /* Skrinshot kengligi */
+  margin: 90px auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Sarlavha qismi (949px o'lchamga keltirilgan) */
+.events-header {
+  max-width: 949px;
+  width: 100%;
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.events-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #2d3748;
+  margin-bottom: 16px;
+  letter-spacing: -0.01em;
+}
+
+.events-subtitle {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #718096;
+}
+
+/* Kartalar joylashuvi */
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px;
+  width: 100%;
+  margin-bottom: 40px;
+}
+
+/* Karta asosiy dizayni (Alohida ko'rsatilgan 540px x 308px o'lchamda) */
+.event-card {
+  width: 100%;
+  max-width: 540px;
+  height: 308px;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 32px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.02);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.event-card:hover {
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+}
+
+/* Karta tepa qatori: Badge va Sarlavha */
+.card-top-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+/* Sana ko'rsatgichi (Badge) */
+.date-badge {
+  background-color: #EEF0FF;
+  min-width: 60px;
+  height: 64px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+}
+
+.date-day {
+  font-size: 20px;
+  font-weight: 700;
+  color: #5A67D8;
+  line-height: 1;
+}
+
+.date-month {
+  font-size: 11px;
+  font-weight: 600;
+  color: #5A67D8;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+/* Universitet nomi */
+.event-card-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #2D3748;
+  line-height: 1.4;
+}
+
+/* Ichki matn */
+.event-card-text {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #718096;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-top: -10px; /* Joylashuvni muvozanatlash */
+}
+
+/* Pastki qism (Learn more va vaqt) */
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid #F7FAFC;
+  padding-top: 16px;
+}
+
+.learn-more-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #5A67D8;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.learn-more-link:hover {
+  color: #434190;
+}
+
+.arrow-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.event-time {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #2D3748;
+}
+
+.clock-icon {
+  width: 16px;
+  height: 16px;
+  color: #718096;
+}
+
+/* Slayder nuqtalari */
+.pagination-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #E2E8F0;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.dot.active {
+  background-color: #6C72FF;
+  width: 10px;
+  height: 10px;
+}
+
+/* Ekran o'lchamlari moslashuvchanligi (Responsive) */
+@media (max-width: 1024px) {
+  .events-grid {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+  .event-card {
+    height: auto;
+    min-height: 280px;
+  }
+}
+
+@media (max-width: 640px) {
+  .events-title {
+    font-size: 24px;
+  }
+  .card-top-row {
+    flex-direction: column;
+  }
+  .card-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}
+/* countres  */
+.countries-section {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 0;
+}
+
+/* Sarlavha qismi (949px x 159px) */
+.section-header {
+  max-width: 949px;
+  width: 100%;
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+.section-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #232323;
+  margin-bottom: 16px;
+  letter-spacing: -0.01em;
+}
+
+.section-subtitle {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #666666;
+}
+
+/* Kartalar Grid Tizimi */
+.countries-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  width: 100%;
+  max-width: 1110px; /* 3 ta karta va oraliq masofalar yig'indisi */
+  margin-bottom: 50px;
+  justify-content: center;
+}
+
+/* Karta asosiy qutisi (348px x 354px) */
+.country-card {
+  width: 100%;
+  max-width: 348px;
+  height: 354px;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  border-radius: 24px; /* Rasm va burchaklar yumshoqligi uchun */
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+
+.country-card:hover {
+  transform: translateY(-4px);
+}
+
+/* Rasm joylashuvi va burchaklari */
+.image-wrapper {
+  width: 100%;
+  height: 215px; /* Skrinshotga ko'ra proporsional o'lcham */
+  border-radius: 24px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.country-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Karta ichidagi matnlar bloki */
+.card-info {
+  padding: 0 4px;
+}
+
+/* Davlat nomi (201px x 29px qismga mos) */
+.country-name {
+  font-size: 20px;
+  font-weight: 700;
+  color: #232323;
+  margin-bottom: 10px;
+}
+
+/* Karta tavsifi (348px x 59px qismga mos) */
+.country-desc {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #7a7a7a;
+}
+
+/* Slayder Nuqtalari bloki (107px x 14px) */
+.slider-pagination {
+  width: 107px;
+  height: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.pagination-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #e0e0e0;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* Aktiv nuqta rangi */
+.pagination-dot.active {
+  background-color: #6C72FF;
+  width: 9px;
+  height: 9px;
+}
+
+/* Ekran o'lchamlari moslashuvchanligi (Responsive) */
+@media (max-width: 1024px) {
+  .countries-grid {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 728px;
+    gap: 24px;
+  }
+  .country-card {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 680px) {
+  .countries-grid {
+    grid-template-columns: 1fr;
+    max-width: 348px;
+  }
+  .section-title {
+    font-size: 26px;
+  }
+}
+/* testiamonials  */
+.testimonials-section {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Sarlavha qismi (949px x 159px) */
+.section-header {
+  max-width: 949px;
+  width: 100%;
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.section-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #232323;
+  margin-bottom: 16px;
+  letter-spacing: -0.01em;
+}
+
+.section-subtitle {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #666666;
+}
+
+/* Kartalar Grid Tizimi */
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px;
+  width: 100%;
+  max-width: 1120px; /* 2 ta karta va oraliq gap hisobga olindi */
+  margin-bottom: 40px;
+  justify-content: center;
+}
+
+/* Karta asosiy qutisi (540px x 316px) */
+.testimonial-card {
+  width: 100%;
+  max-width: 540px;
+  height: 316px;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 40px; /* Ichki bo'shliqlar skrinshotga moslandi */
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.02);
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.testimonial-card:hover {
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.04);
+}
+
+/* Karta tepa qismi (Profil va ism) */
+.card-top {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+/* Profil rasmi uchun dumaloq quti */
+.profile-img-wrapper {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  overflow: hidden;
+  background-color: #f1f5f9;
+}
+
+.profile-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Ism va Lavozim */
+.profile-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.client-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: #232323;
+}
+
+.client-role {
+  font-size: 13px;
+  font-weight: 500;
+  color: #a0aec0;
+}
+
+/* Mijoz fikri matni */
+.testimonial-text {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #718096;
+}
+
+/* Slayder Nuqtalari bloki */
+.slider-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.pagination-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #e2e8f0;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* Aktiv nuqta rangi */
+.pagination-dot.active {
+  background-color: #6C72FF;
+  width: 10px;
+  height: 10px;
+}
+
+/* Ekran o'lchamlari moslashuvchanligi (Responsive) */
+@media (max-width: 1024px) {
+  .testimonials-grid {
+    grid-template-columns: 1fr;
+    max-width: 540px;
+    gap: 24px;
+  }
+  .testimonial-card {
+    height: auto;
+    min-height: 280px;
+  }
+}
+
+@media (max-width: 640px) {
+  .section-title {
+    font-size: 26px;
+  }
+  .testimonial-card {
+    padding: 24px;
+  }
+}
+/* oxiri  */
+.cta-section {
+  width: 100%;
+  background-color: #ffffff; /* Oq fon */
+  display: flex;
+  justify-content: center;
+}
+
+/* Asosiy 1440px o'lchamdagi container (Rasmda: 1440 x 220) */
+.cta-container {
+  width: 100%;
+  max-width: 1440px;
+  height: 220px;
+  padding: 0 100px; /* Yon taraflardan chiroyli joy tashlash uchun */
+  display: flex;
+  justify-content: space-between; /* Matn va tugmani ikki chetga suradi */
+  align-items: center; /* Vertikal o'rtaga tekislaydi */
+}
+
+/* Sarlavha matni (Rasmda: 489 x 43) */
+.cta-title {
+  max-width: 489px;
+  font-size: 36px; /* Taxminiy to'g'ri keladigan shrift o'lchami */
+  font-weight: 700;
+  color: #1a1a1a; /* To'q rang */
+  line-height: 1.2;
+}
+
+/* Tugma dizayni (Rasmda: 262 x 64) */
+.cta-button {
+  width: 262px;
+  height: 64px;
+  background-color: #6C72FF; /* Rasmdagi och ko'k/binafsha rang */
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: 600;
+  border-radius: 12px; /* Yumaloqligi */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px; /* Matn va strelka orasidagi masofa */
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+/* Tugma ustiga sichqoncha kelgandagi effekt (Hover) */
+.cta-button:hover {
+  background-color: #555BFF; /* Biroz to'qroq rang */
+}
+
+/* Tugma bosilgandagi effekt */
+.cta-button:active {
+  transform: scale(0.98);
+}
+
+/* Strelka ikonasi */
+.cta-icon {
+  display: flex;
+  align-items: center;
+}
+/* footer  */
+/* Footer asosiy foni va o'lchami (1440 x 346) */
+.main-footer {
+  width: 100%;
+  background-color: #6C72FF; /* Rasmdagi ko'k-binafsha rang */
+  color: rgba(255, 255, 255, 0.8); /* Matnlar och oq rangda */
+  display: flex;
+  justify-content: center;
+  padding: 60px 0 40px 0; /* Ichki bo'shliqlar */
+}
+
+/* 1440px container */
+.footer-container {
+  width: 100%;
+  max-width: 1440px;
+  padding: 0 100px; /* Yonlaridan berilgan masofa */
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+/* Chap taraf dizayni */
+.footer-brand-section {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Logotip matnli ko'rinishi (160x57 o'lchamga moslangan) */
+.footer-logo {
+  width: 160px;
+  height: 57px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.logo-main {
+  font-size: 26px;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1;
+}
+.logo-sub {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Manzil qismi (343x64) */
+.footer-address {
+  max-width: 343px;
+  font-style: normal;
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* Mualliflik huquqi matni */
+.footer-copyright {
+  font-size: 13px;
+  margin-top: auto; /* Avtomatik pastga tushadi */
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* O'ng tarafdagi linklar bloki */
+.footer-links-wrapper {
+  display: flex;
+  gap: 100px; /* Ikki ustun orasidagi masofa */
+}
+
+/* Ustunlar umumiy stillari (161x196) */
+.footer-links-col {
+  width: 161px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px; /* Linklar orasidagi vertikal masofa */
+}
+
+.footer-links-col a {
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.footer-links-col a:hover {
+  color: #ffffff; /* Ustiga borganda oqaradi */
+}
+
+/* Ikkinchi ustun ichki tuzilishi (Linklar + Ijtimoiy tarmoqlar) */
+.spec-col {
+  justify-content: space-between;
+  height: 196px; /* Rasmda ko'rsatilgan balandlik */
+}
+
+.links-group {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Ijtimoiy tarmoqlar qismi */
+.footer-socials {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin-top: auto;
+}
+
+.footer-socials a {
+  color: rgba(255, 255, 255, 0.8);
+  display: inline-flex;
+  align-items: center;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.footer-socials a:hover {
+  color: #ffffff;
+  transform: translateY(-2px); /* Kichik effekt */
+}
